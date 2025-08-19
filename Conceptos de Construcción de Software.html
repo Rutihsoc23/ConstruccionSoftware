@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Construcción de Software</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .infographic-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--secondary);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card:nth-child(2) {
+            border-top-color: var(--success);
+        }
+        
+        .card:nth-child(3) {
+            border-top-color: var(--warning);
+        }
+        
+        .card:nth-child(4) {
+            border-top-color: var(--accent);
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            font-size: 1.6rem;
+        }
+        
+        .card-content {
+            color: #555;
+        }
+        
+        .card-content ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+        
+        .card-content li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .card-content li:before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .process-flow {
+            grid-column: 1 / -1;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            margin-top: 20px;
+        }
+        
+        .process-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+        
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 40px 0;
+        }
+        
+        .timeline:before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--secondary);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .timeline-item {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 16%;
+        }
+        
+        .timeline-point {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 0 0 8px white, 0 0 0 10px var(--secondary);
+        }
+        
+        .timeline-content {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .quote-section {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--primary), #4a6b8a);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .author {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            background: var(--light);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .timeline:before {
+                display: none;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                margin-bottom: 30px;
+                display: flex;
+                align-items: center;
+            }
+            
+            .timeline-point {
+                margin: 0 20px 0 0;
+                flex-shrink: 0;
+            }
+            
+            .timeline-content {
+                margin-top: 0;
+                flex-grow: 1;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="infographic-container">
+        <header>
+            <h1>Construcción de Software</h1>
+            <p class="subtitle">Principios, procesos y perspectivas fundamentales</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-tasks"></i> Creación Detallada</h2>
+                <div class="card-content">
+                    <p>La construcción de software se enfoca en la creación detallada mediante la combinación de actividades como:</p>
+                    <ul>
+                        <li>Análisis de requisitos</li>
+                        <li>Diseño del sistema</li>
+                        <li>Codificación</li>
+                        <li>Verificación</li>
+                        <li>Pruebas</li>
+                    </ul>
+                    <p>Requiere profesionales con conocimientos en algoritmos y prácticas de codificación.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-cogs"></i> Proceso Sintético</h2>
+                <div class="card-content">
+                    <p>El proceso de construcción de un sistema de software incluye:</p>
+                    <ul>
+                        <li>Obtención de requisitos</li>
+                        <li>Diseño del sistema (preliminar y detallado)</li>
+                        <li>Implementación</li>
+                        <li>Pruebas</li>
+                        <li>Instalación</li>
+                        <li>Mantenimiento</li>
+                        <li>Ampliación o actualización</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-star"></i> Principios de Desarrollo</h2>
+                <div class="card-content">
+                    <p>Los fundamentos de construcción buscan un desarrollo racional y oportuno, considerando factores de calidad como:</p>
+                    <ul>
+                        <li>Fiabilidad</li>
+                        <li>Usabilidad</li>
+                        <li>Eficiencia</li>
+                        <li>Mantenibilidad</li>
+                        <li>Funcionalidad</li>
+                    </ul>
+                    <p>Objetivo: entregar software de calidad en el menor tiempo y costo posible.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-laptop-code"></i> Desarrollo de Software</h2>
+                <div class="card-content">
+                    <p>Proceso de crear, diseñar, implementar y mantener programas y aplicaciones. Incluye:</p>
+                    <ul>
+                        <li>Entender el problema</li>
+                        <li>Diseñar una solución</li>
+                        <li>Implementar la solución correctamente</li>
+                        <li>Probar la solución</li>
+                        <li>Gestionar actividades para lograr alta calidad</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="process-flow">
+                <h2 class="process-title">Flujo del Proceso de Construcción de Software</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-point">1</div>
+                        <div class="timeline-content">Obtención de Requisitos</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point">2</div>
+                        <div class="timeline-content">Diseño del Sistema</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point">3</div>
+                        <div class="timeline-content">Implementación</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point">4</div>
+                        <div class="timeline-content">Pruebas</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point">5</div>
+                        <div class="timeline-content">Instalación</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point">6</div>
+                        <div class="timeline-content">Mantenimiento</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quote-section">
+                <p class="quote">"La ingeniería de software es la aplicación de un enfoque sistemático, disciplinado y cuantificable al desarrollo, operación y mantenimiento del software."</p>
+                <p class="author">— IEEE</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Infografía basada en el documento "Conceptos de Construcción de Software"</p>
+            <p>© 2023 - Todos los derechos reservados</p>
+        </footer>
+    </div>
+</body>
+</html>
